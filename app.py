@@ -60,6 +60,7 @@ def verify_password(password, salt, saved_hash):
 # ==================================================
 # 4. STUDENT DATABASE
 # ==================================================
+
 def load_students():
     os.makedirs(DATA_DIR, exist_ok=True)
 
@@ -67,9 +68,14 @@ def load_students():
         return pd.DataFrame()
 
     try:
-        return pd.read_csv(STUDENTS_FILE)
+        return pd.read_csv(
+            STUDENTS_FILE,
+            dtype=str,
+            keep_default_na=False
+        )
     except pd.errors.EmptyDataError:
         return pd.DataFrame()
+
 
 
 def save_students(data):
